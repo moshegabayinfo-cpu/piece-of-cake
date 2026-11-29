@@ -79,7 +79,7 @@ jobs:
           esac
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
           echo "role=arn:aws:iam::243124497044:role/technion-team-lab-$SLOT" >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8095
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: tested-image
       - name: Load tested image
