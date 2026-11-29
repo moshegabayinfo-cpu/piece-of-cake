@@ -5,3 +5,31 @@
 .product[hidden] {
   display: none;
 }
+.feature .filters {
+  background-color: #fff3e8;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.feature .filters input {
+  padding: 10px;
+  border: 1px solid #c9a58e;
+  border-radius: 6px;
+}
+.feature .filters button {
+  background-color: #74442e;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.feature .no-results {
+  color: #a33;
+  font-weight: bold;
+  margin-top: 15px;
+}

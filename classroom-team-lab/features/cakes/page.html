@@ -7,15 +7,21 @@
   <section class="feature">
     <p class="banner">{{ banner }}</p>
     <h1>{{ title }}</h1>
-    <!-- משימת HTML: הוסיפו פסקת היכרות קצרה מתחת לכותרת. -->
-    <label for="budget">התקציב שלי בשקלים</label>
-    <input id="budget" type="number" min="0" step="1" placeholder="לדוגמה: 100">
+    <p>ברוכים הבאים לקטלוג העוגות שלנו! חפשו את העוגה המושלמת לפי שם ותקציב.</p>
+    <p>התקבלו {{ items|length }} מוצרים מהשרת.</p>
+    <div class="filters">
+      <label for="search">חיפוש עוגה לפי שם</label>
+      <input id="search" type="text" placeholder="לדוגמה: שוקולד">
+      <label for="budget">התקציב שלי בשקלים</label>
+      <input id="budget" type="number" min="0" step="1" placeholder="לדוגמה: 100">
+      <button id="clear-search" type="button">ניקוי חיפוש</button>
+    </div>
     <p id="result" aria-live="polite">כל המוצרים מוצגים.</p>
     <div class="grid" id="products">
       {% for item in items %}
-        <article class="card product" data-price="{{ item.price }}">
+        <article class="card product" data-price="{{ item.price }}" data-name="{{ item.name }}">
           <h2>{{ item.name }}</h2>
-          <!-- משימת Jinja2: הוסיפו כאן את המחיר: item.price ואת הסימן ₪. -->
+          <p>{{ item.price }} ₪</p>
         </article>
       {% endfor %}
     </div>
