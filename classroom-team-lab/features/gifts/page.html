@@ -1,28 +1,71 @@
+
 {% extends 'base.html' %}
 {% block title %}{{ title }} — Piece of Cake{% endblock %}
+
 {% block head %}
   <link rel="stylesheet" href="{{ url_for('feature_asset', feature=feature, filename='style.css') }}">
 {% endblock %}
+
 {% block content %}
   <section class="feature">
     <p class="banner">{{ banner }}</p>
     <h1>{{ title }}</h1>
-    <!-- משימת HTML: הוסיפו פסקת היכרות קצרה מתחת לכותרת. -->
-     <p>בחרו מתנה מושלמת ליום הולדת, לרגל חג או פשוט כדי להפתיע.</p>
+
+    <p>בחרו מארז מתנה אישי ליום הולדת, לחג או לכל אירוע מיוחד.</p>
+
     <label for="budget">התקציב שלי בשקלים</label>
     <input id="budget" type="number" min="0" step="1" placeholder="לדוגמה: 100">
-    <p id="result" aria-live="polite">כל המוצרים מוצגים.</p>
+
+    <p id="result" aria-live="polite">מוצגים {{ items|length }} מוצרים</p>
+
     <div class="grid" id="products">
       {% for item in items %}
         <article class="card product" data-price="{{ item.price }}">
           <h2>{{ item.name }}</h2>
-          <!-- משימת Jinja2: הוסיפו כאן את המחיר: item.price ואת הסימן ₪. -->
-          <p class="price">₪{{ item.price }}</p>
+          <p class="price">{{ item.price }} ₪</p>
         </article>
       {% endfor %}
     </div>
+
+    <div class="gift-form">
+      <h2>התאימו את מארז המתנה שלכם</h2>
+
+      <label for="gift-select">בחרו מארז</label>
+      <select id="gift-select">
+        {% for item in items %}
+          <option value="{{ item.slug }}" data-price="{{ item.price }}"
+            {% if loop.first %}selected{% endif %}>
+            {{ item.name }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <label for="wrapping">
+        <input type="checkbox" id="wrapping">
+        אריזת מתנה בתוספת 15 ₪
+      </label>
+      <p class="wrapping-help">האריזה תכלול מתנה מותאמת אישית</p>
+
+      <label for="greeting">הברכה האישית שלכם</label>
+      <input
+        type="text"
+        id="greeting"
+        maxlength="40"
+        placeholder="כתבו ברכה..."
+      >
+
+      <p id="char-count">0/40</p>
+
+      <div id="preview">
+        <h3>תצוגה מקדימה</h3>
+        <p id="preview-name">בחרו מארז</p>
+        <p id="preview-greeting">ללא ברכה</p>
+        <p id="preview-price">80 ₪</p>
+      </div>
+    </div>
   </section>
 {% endblock %}
+
 {% block scripts %}
   <script src="{{ url_for('feature_asset', feature=feature, filename='script.js') }}" defer></script>
 {% endblock %}
