@@ -11,7 +11,7 @@ function filterByBudget() {
     const price = Number(product.dataset.price);
     // משימת JavaScript: החליפו true בתנאי המציג מוצר שהמחיר שלו עד התקציב.
     // כשהשדה ריק — כל המוצרים צריכים להופיע.
-    const shouldShow = true;
+    const shouldShow = text === '' || price <= budget;
     product.hidden = !shouldShow;
     if (shouldShow) {
       visible += 1;
