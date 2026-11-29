@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — Piece of Cake{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('feature_asset', feature=feature, filename='style.css') }}">
+{% endblock %}
+{% block content %}
+  <section class="feature">
+    <p class="banner">{{ banner }}</p>
+    <h1>{{ title }}</h1>
+    <!-- משימת HTML: הוסיפו פסקת היכרות קצרה מתחת לכותרת. -->
+    <label for="budget">התקציב שלי בשקלים</label>
+    <input id="budget" type="number" min="0" step="1" placeholder="לדוגמה: 100">
+    <p id="result" aria-live="polite">כל המוצרים מוצגים.</p>
+    <div class="grid" id="products">
+      {% for item in items %}
+        <article class="card product" data-price="{{ item.price }}">
+          <h2>{{ item.name }}</h2>
+          <!-- משימת Jinja2: הוסיפו כאן את המחיר: item.price ואת הסימן ₪. -->
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('feature_asset', feature=feature, filename='script.js') }}" defer></script>
+{% endblock %}

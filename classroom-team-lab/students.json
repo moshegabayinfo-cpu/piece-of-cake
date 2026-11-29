@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "lamis",
+    "name": "למיס",
+    "feature": "cakes",
+    "title": "קטלוג עוגות"
+  },
+  {
+    "slug": "diana",
+    "name": "דיאנה",
+    "feature": "cupcakes",
+    "title": "קאפקייקס"
+  },
+  {
+    "slug": "tolen",
+    "name": "תולין",
+    "feature": "cookies",
+    "title": "עוגיות"
+  },
+  {
+    "slug": "losyan",
+    "name": "לוסיאן",
+    "feature": "gifts",
+    "title": "מארזי מתנה"
+  },
+  {
+    "slug": "yareen",
+    "name": "ירין",
+    "feature": "events",
+    "title": "עוגות לאירועים"
+  },
+  {
+    "slug": "sirin",
+    "name": "סירין",
+    "feature": "vegan",
+    "title": "עוגות טבעוניות"
+  },
+  {
+    "slug": "mia",
+    "name": "מיה",
+    "feature": "specials",
+    "title": "המלצות השבוע"
+  }
+]

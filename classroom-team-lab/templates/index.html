@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <p class="eyebrow">בונים יחד, צעד אחר צעד</p>
+  <h1>המאפייה של צוות Full Stack</h1>
+  <p>שבעה אזורים, שבע תלמידות ואתר משותף אחד. בחרי אזור כדי לראות נתונים מ־PostgreSQL.</p>
+  <p>סביבת תצוגה: <strong>{{ preview }}</strong></p>
+  <nav class="grid" aria-label="אזורי האתר">
+    {% for feature in features %}
+      <a class="card" href="{{ url_for('feature_page', feature=feature) }}">{{ feature }}</a>
+    {% endfor %}
+  </nav>
+{% endblock %}
