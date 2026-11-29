@@ -1,6 +1,7 @@
 /* משימת CSS: בחרו צבע אישי לכותרת. */
+/*i changed the color of the h1 to #413e68. */
 .feature h1 {
-  color: #74442e;
+  color: #413e68; 
 }
 .product[hidden] {
   display: none;
