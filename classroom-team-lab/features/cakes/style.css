@@ -5,3 +5,7 @@
 .product[hidden] {
   display: none;
 }
+
+#sent {
+color: blue;
+}
