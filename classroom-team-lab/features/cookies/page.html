@@ -7,7 +7,7 @@
   <section class="feature">
     <p class="banner">{{ banner }}</p>
     <h1>{{ title }}</h1>
-    <!-- משימת HTML: הוסיפו פסקת היכרות קצרה מתחת לכותרת. -->
+    <p>welcome to our cookies shop🍪</p>>
     <label for="budget">התקציב שלי בשקלים</label>
     <input id="budget" type="number" min="0" step="1" placeholder="לדוגמה: 100">
     <p id="result" aria-live="polite">כל המוצרים מוצגים.</p>
@@ -15,7 +15,7 @@
       {% for item in items %}
         <article class="card product" data-price="{{ item.price }}">
           <h2>{{ item.name }}</h2>
-          <!-- משימת Jinja2: הוסיפו כאן את המחיר: item.price ואת הסימן ₪. -->
+          <p class="price">{{ item.price }} ₪</p>
         </article>
       {% endfor %}
     </div>
