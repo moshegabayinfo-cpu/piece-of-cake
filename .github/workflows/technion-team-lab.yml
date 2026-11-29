@@ -84,6 +84,17 @@ jobs:
           name: tested-image
       - name: Load tested image
         run: gunzip -c tested-image.tar.gz | docker load
+      - name: Verify OIDC identity claims (no credentials logged)
+        run: |
+          python - <<'PY'
+          import base64, json, os, urllib.request
+          url = os.environ['ACTIONS_ID_TOKEN_REQUEST_URL'] + '&audience=sts.amazonaws.com'
+          request = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+          token = json.load(urllib.request.urlopen(request))['value']
+          payload = token.split('.')[1]
+          claims = json.loads(base64.urlsafe_b64decode(payload + '=' * (-len(payload) % 4)))
+          print(json.dumps({key: claims.get(key) for key in ['sub','aud','repository','ref']}))
+          PY
       - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a
         with:
           role-to-assume: ${{ steps.preview.outputs.role }}
