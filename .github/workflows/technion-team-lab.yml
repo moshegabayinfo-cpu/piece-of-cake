@@ -126,6 +126,6 @@ jobs:
             sleep 5
           done
           test "$STATUS" = Success
-          curl --fail --retry 3 "http://34.241.28.95/preview/$SLOT/health"
-          echo "### Preview: http://34.241.28.95/preview/$SLOT/" >> "$GITHUB_STEP_SUMMARY"
-          echo "Domain after DNS is connected: https://technion.tech4b.org/preview/$SLOT/" >> "$GITHUB_STEP_SUMMARY"
+          curl --fail --retry 3 "https://technion.tech4b.org/preview/$SLOT/health"
+          echo "### Preview: https://technion.tech4b.org/preview/$SLOT/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Classroom domain: https://technion.tech4b.org/preview/$SLOT/" >> "$GITHUB_STEP_SUMMARY"
