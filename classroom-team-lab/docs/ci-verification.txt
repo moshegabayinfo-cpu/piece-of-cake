@@ -1,0 +1,1 @@
+Temporary teacher verification: a pull request runs tests without deployment.
