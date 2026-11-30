@@ -7,15 +7,24 @@
   <section class="feature">
     <p class="banner">{{ banner }}</p>
     <h1>{{ title }}</h1>
-    <!-- משימת HTML: הוסיפו פסקת היכרות קצרה מתחת לכותרת. -->
+    <p>ברוכים הבאים לאזור העוגיות שלנו! כאן תוכלו למצוא את המארזים הטעימים והאיכותיים ביותר בהתאם לתקציב שלכם.</p>
     <label for="budget">התקציב שלי בשקלים</label>
     <input id="budget" type="number" min="0" step="1" placeholder="לדוגמה: 100">
+    <label>
+      <input type="checkbox" id="eco-only"> רק מארזים עד 110 ₪
+    </label>
+    <button type="button" id="show-all-btn">הצג הכול</button>
     <p id="result" aria-live="polite">כל המוצרים מוצגים.</p>
     <div class="grid" id="products">
       {% for item in items %}
         <article class="card product" data-price="{{ item.price }}">
           <h2>{{ item.name }}</h2>
-          <!-- משימת Jinja2: הוסיפו כאן את המחיר: item.price ואת הסימן ₪. -->
+          <p>{{ item.price }} ₪</p>
+          {% if item.price <= 110 %}
+            <span class="badge eco-badge">בחירה חסכונית</span>
+          {% else %}
+            <span class="badge premium-badge">מארז פרימיום</span>
+          {% endif %}
         </article>
       {% endfor %}
     </div>

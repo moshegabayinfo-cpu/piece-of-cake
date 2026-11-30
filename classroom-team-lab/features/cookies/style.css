@@ -1,7 +1,33 @@
-/* משימת CSS: בחרו צבע אישי לכותרת. */
 .feature h1 {
-  color: #74442e;
+  color: #072509;
 }
+
 .product[hidden] {
   display: none;
+}
+
+.feature #budget,
+.feature #eco-only,
+.feature #show-all-btn,
+.feature label {
+  margin: 5px;
+}
+
+.feature .eco-badge {
+  background-color: #e2f0d9;
+  color: #385723;
+  border: 1px solid #385723;
+  padding: 4px;
+}
+
+.feature .premium-badge {
+  background-color: #fff2cc;
+  color: #7f6000;
+  border: 1px solid #7f6000;
+  padding: 4px;
+}
+
+.feature .error-message {
+  color: #d9534f;
+  display: block;
 }
