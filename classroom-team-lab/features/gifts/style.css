@@ -1,12 +1,73 @@
-/* משימת CSS: בחרו צבע אישי לכותרת. */
-/*i changed the color of the h1 to #413e68. */
+
+/* Heading */
 .feature h1 {
-  color: #413e68; 
+  color: #413e68;
 }
+
+/* Products */
 .product[hidden] {
   display: none;
 }
 
+/* Gift form */
+.feature .gift-form {
+  direction: rtl;
+}
+
+/* Gift form labels */
+.feature .gift-form > label {
+  display: block;
+  margin: 15px 0 8px;
+}
+
+/* Quantity label and input - same row */
+.feature .gift-form label[for="gift-quantity"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  direction: rtl;
+  text-align: right;
+}
+
+.feature #gift-quantity {
+  width: 90px;
+  max-width: 90px;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Gift wrapping checkbox and text - same row */
+.feature .gift-form label[for="wrapping"] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  direction: rtl;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.feature #wrapping {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Quantity error */
+.feature #quantity-error {
+  color: #c0392b;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Wrapping help */
+.feature .wrapping-help {
+  color: #777;
+  font-size: 14px;
+}
+
+/* Preview */
 .feature #preview {
   background: #fff7f9;
   border: 2px dashed #d99aaa;
@@ -29,7 +90,28 @@
   font-weight: bold;
 }
 
-.feature .wrapping-help {
-  color: #777;
-  font-size: 14px;
+/* Price breakdown */
+.feature .price-breakdown {
+  max-width: 350px;
+  margin: 20px auto 0;
+  text-align: left;
+}
+
+.feature .price-breakdown p {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 0;
+  margin: 0;
+  border-bottom: 1px solid #ead5dc;
+}
+
+.feature .price-breakdown .total-row {
+  font-size: 22px;
+  font-weight: bold;
+  color: #a65d72;
+  border-bottom: none;
+  border-top: 2px solid #d99aaa;
+  margin-top: 8px;
+  padding-top: 15px;
 }
