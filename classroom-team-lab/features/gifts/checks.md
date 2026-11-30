@@ -18,3 +18,4 @@ Because the container needs to be recreated to load the new environment variable
 4. מה בודק CI ומה עושה CD?
 CI checks that the code works correctly. CD deploys the code to the environment.
 כתבו מתחת לכל שאלה תשובה קצרה במילים שלכן.
+
