@@ -40,6 +40,19 @@
         {% endfor %}
       </select>
 
+      <label for="gift-quantity">Quantity
+        <input
+          type="number"
+          id="gift-quantity"
+          min="1"
+          max="10"
+          step="1"
+          value="1"
+        >
+      </label>
+
+      <p id="quantity-error" aria-live="polite"></p>
+
       <label for="wrapping">
         <input type="checkbox" id="wrapping">
         אריזת מתנה בתוספת 15 ₪
@@ -60,7 +73,12 @@
         <h3>תצוגה מקדימה</h3>
         <p id="preview-name">בחרו מארז</p>
         <p id="preview-greeting">ללא ברכה</p>
-        <p id="preview-price">80 ₪</p>
+
+        <div class="price-breakdown">
+          <p>Subtotal: <span id="preview-subtotal"></span></p>
+          <p>Wrapping charge: <span id="preview-wrapping"></span></p>
+          <p class="total-row">Total: <span id="preview-price"></span></p>
+        </div>
       </div>
     </div>
   </section>
